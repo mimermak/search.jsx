@@ -77,6 +77,7 @@ const Search = memo(({ token }) => {
   useEffect(() => {
     console.log('Setting sidebar visibility to false');
     setSidebarVisible(false);
+
     if (location.state?.fromDashboard || location.state?.fromLogin) {
       console.log('Clearing search state due to navigation from dashboard or login');
       localStorage.removeItem('searchState');
@@ -102,6 +103,7 @@ const Search = memo(({ token }) => {
       try {
         setLoading(true);
         console.log('Fetching options for dropdowns');
+        
         const statusResponse = await api.get('/pltab', {
           params: { lang: effectiveLanguage, column: 'DRSTATUS' },
           headers: { Authorization: `Bearer ${token}` }
